@@ -26,9 +26,15 @@ const post = defineCollection({
 			draft: z.boolean().default(false),
 			ogImage: z.string().optional(),
 			tags: z.array(z.string()).default([]).transform(removeDupsAndLowerCase),
-			publishDate: z
-        .union([z.iso.datetime({ offset: true }), z.date()])
-        .transform((val) => (val instanceof Date ? val : new Date(val))),
+      publishDate: z
+        .union([z.string(), z.date()])
+       .transform((val) => {
+          const date = val instanceof Date ? val : new Date(val);
+          if (Number.isNaN(date.getTime())) {
+          throw new Error(`Invalid publishDate: ${val}`);
+    }
+    return date;
+  }),
 			updatedDate: z
 				.string()
 				.optional()
