@@ -9,10 +9,11 @@ export function getFormattedDate(
 		return "Invalid Date";
 	}
 
-	return new Intl.DateTimeFormat(siteConfig.lang, {
-		...(siteConfig.date.options as Intl.DateTimeFormatOptions),
-		...options,
-	}).format(date);
+return new Intl.DateTimeFormat(siteConfig.lang, {
+    ...(siteConfig.date.options as Intl.DateTimeFormatOptions),
+    timeZone: "Asia/Shanghai",
+    ...options,
+}).format(date);
 }
 
 export function collectionDateSort(
