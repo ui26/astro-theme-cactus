@@ -27,9 +27,8 @@ const post = defineCollection({
 			ogImage: z.string().optional(),
 			tags: z.array(z.string()).default([]).transform(removeDupsAndLowerCase),
 			publishDate: z
-				.string()
-				.or(z.date())
-				.transform((val) => new Date(val)),
+        .union([z.iso.datetime({ offset: true }), z.date()])
+        .transform((val) => (val instanceof Date ? val : new Date(val))),
 			updatedDate: z
 				.string()
 				.optional()
